@@ -9,7 +9,7 @@ import { guidePath, guidesForCountry } from '../../lib/guides';
 import { ORGANIZATION_ID, WEBSITE_ID, organizationNode, websiteNode } from '../../lib/organization';
 import { getCollection, getEntry, render } from 'astro:content';
 import { Image } from 'astro:assets';
-import { FiArrowUp, FiChevronRight, FiAlertTriangle, FiInfo } from 'react-icons/fi';
+import Icon from '../../components/Icon.astro';
 
 // Every rule for a country on one page, each as its own anchored section
 // (/country/japan/#business-card-two-hands). Rules used to have pages of their
@@ -102,7 +102,7 @@ const tocLink =
 
   <nav aria-label="Breadcrumb" class="flex items-center gap-1.5 text-xs text-stone-500">
     <a href="/" class="hover:text-stone-600">Home</a>
-    <FiChevronRight aria-hidden="true" size={12} />
+    <Icon name="chevron-right" size={12} />
     <span aria-current="page">{countryLabel}</span>
   </nav>
 
@@ -174,9 +174,9 @@ const tocLink =
               <span aria-hidden="true">·</span>
               <span class="flex items-center gap-1">
                 {entry.data.severity === 'strict' ? (
-                  <FiAlertTriangle aria-hidden="true" size={12} />
+                  <Icon name="alert-triangle" size={12} />
                 ) : (
-                  <FiInfo aria-hidden="true" size={12} />
+                  <Icon name="info" size={12} />
                 )}
                 {entry.data.severity}
               </span>
@@ -244,7 +244,7 @@ const tocLink =
               data-pagefind-ignore
               class="mt-6 inline-flex min-h-11 items-center gap-1.5 text-sm text-stone-500 underline decoration-stone-300 underline-offset-4 hover:text-stone-900 hover:decoration-stone-900"
             >
-              <FiArrowUp aria-hidden="true" size={14} />
+              <Icon name="arrow-up" size={14} />
               Back to contents
             </a>
           </section>
