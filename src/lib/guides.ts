@@ -45,6 +45,17 @@ export const GUIDES: Guide[] = [
     categories: ['travel'],
     updatedAt: '2026-11-30',
   },
+  {
+    slug: 'tipping-in-europe',
+    title: 'Tipping in Europe: what to leave in Germany, France, Italy, Spain and more',
+    seoTitle: 'Tipping in Europe, country by country',
+    description:
+      'How much to tip in Germany, France, Italy, Spain, Switzerland and the Netherlands, in each tourism board’s own words, and what the bill already includes.',
+    linkText: 'Tipping in Europe, country by country',
+    countries: ['germany', 'france', 'italy', 'united-kingdom'],
+    categories: ['dining'],
+    updatedAt: '2026-11-30',
+  },
 ];
 
 export const guidePath = (slug: string) => `/guide/${slug}/`;
