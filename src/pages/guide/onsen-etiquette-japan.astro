@@ -1,0 +1,186 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { GUIDES, guidePath } from '../../lib/guides';
+import { rulePath } from '../../lib/rules';
+import { ORGANIZATION_ID, WEBSITE_ID, organizationNode, websiteNode } from '../../lib/organization';
+
+// Guide drawn from the two onsen rules on the Japan page (japan/travel-onsen-basics,
+// japan/travel-onsen-tattoo-policy) and the Japan National Tourism Organization pages
+// listed under Sources. Every statement restates one of those; nothing is added from memory.
+const guide = GUIDES.find((g) => g.slug === 'onsen-etiquette-japan')!;
+
+const rule = {
+  basics: rulePath('japan', 'travel-onsen-basics'),
+  tattoo: rulePath('japan', 'travel-onsen-tattoo-policy'),
+  shoes: rulePath('japan', 'social-shoes-off-indoors'),
+};
+
+const faqs = [
+  {
+    q: 'Do you wear a swimsuit in a Japanese onsen?',
+    a: 'No. Most onsen require full nudity once you enter the bathing room. The only thing you bring in is the small washcloth, which you can use to cover yourself while you walk to the bath.',
+  },
+  {
+    q: 'Where does the small towel go?',
+    a: 'Keep it out of the bath water. Leave it beside the bath, or do as regulars do and balance it on your head while you soak. Do not leave it at the washing stations either.',
+  },
+  {
+    q: 'Do I have to wash before getting in?',
+    a: 'Yes. Between the changing room and the bath there are washing stations: sit on a small stool, wash with the shower or the bucket, and rinse until there is no soap left. The bath is for soaking only.',
+  },
+  {
+    q: 'Can I use an onsen if I have a tattoo?',
+    a: 'It depends on the facility. Many onsen refuse tattooed guests, some accept small tattoos that are covered, and a few advertise that they are tattoo-friendly. Ask before you go, or book an inn or hotel with a private bath.',
+  },
+  {
+    q: 'Is the tattoo rule a law?',
+    a: 'The Japan National Tourism Organization describes it as a decision made by individual bathing facilities, not as a national law. The ban is tied to the association of tattoos with organized crime, and facilities also say they want other guests to feel at ease.',
+  },
+  {
+    q: 'How do I know which changing room is mine?',
+    a: 'Women’s changing rooms are usually marked with a red curtain or sign and men’s with blue, but the safer check is the kanji: 女 (onna) for women and 男 (otoko) for men.',
+  },
+];
+
+const pageURL = new URL(Astro.url.pathname, Astro.site);
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Article',
+      '@id': `${pageURL}#article`,
+      headline: guide.title,
+      description: guide.description,
+      datePublished: guide.updatedAt,
+      dateModified: guide.updatedAt,
+      url: pageURL,
+      license: 'https://creativecommons.org/licenses/by-nc/4.0/',
+      mainEntityOfPage: { '@type': 'WebPage', '@id': pageURL.toString() },
+      isPartOf: { '@id': WEBSITE_ID },
+      publisher: { '@id': ORGANIZATION_ID },
+      author: { '@id': ORGANIZATION_ID },
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: faqs.map((f) => ({
+        '@type': 'Question',
+        name: f.q,
+        acceptedAnswer: { '@type': 'Answer', text: f.a },
+      })),
+    },
+    websiteNode(Astro.site!),
+    organizationNode(Astro.site!),
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: String(Astro.site) },
+        { '@type': 'ListItem', position: 2, name: 'Onsen etiquette in Japan', item: pageURL.toString() },
+      ],
+    },
+  ],
+};
+
+const link = 'underline decoration-stone-300 underline-offset-4 hover:text-stone-900 hover:decoration-stone-900';
+const h2 = 'mt-12 font-display text-3xl font-semibold leading-tight';
+---
+
+<Layout title={guide.seoTitle} description={guide.description} type="article">
+  <script is:inline type="application/ld+json" slot="head" set:html={JSON.stringify(jsonLd)} />
+
+  <nav aria-label="Breadcrumb" class="flex items-center gap-1.5 text-xs text-stone-500">
+    <a href="/" class="hover:text-stone-600">Home</a>
+    <span aria-hidden="true">/</span>
+    <span aria-current="page">Onsen etiquette in Japan</span>
+  </nav>
+
+  <h1 class="mt-4 font-display text-4xl font-semibold leading-tight min-[360px]:text-5xl">{guide.title}</h1>
+  <p class="mt-4 max-w-2xl text-lg leading-relaxed text-stone-600">
+    At a Japanese onsen you undress in the changing room, wash thoroughly at the washing stations, and only then get in,
+    for soaking and nothing else. Most onsen expect full nudity, the small towel stays out of the water, and many
+    refuse visible tattoos, so check the policy before you go.
+  </p>
+  <p class="mt-3 text-sm text-stone-500">
+    Last updated <time datetime={guide.updatedAt}>November 30, 2026</time>
+  </p>
+
+  <div class="mt-4 max-w-2xl space-y-4 leading-relaxed text-stone-700">
+    <h2 class={h2}>Before you go: check the tattoo and nudity rules</h2>
+    <p>
+      The Japan National Tourism Organization (JNTO) says most onsen require full nudity and many prohibit tattooed
+      guests, and that some newer establishments are more relaxed. Its advice is to ask the onsen you have chosen before
+      you visit, so a refusal at the door does not catch you out. The tattoo section below has the options.
+    </p>
+
+    <h2 class={h2}>Step by step, from the door to the bath</h2>
+    <ol class="list-decimal space-y-3 pl-6">
+      <li>
+        <strong>Shoes off, slippers on.</strong> As in a home, you leave your shoes at the entrance and use the slippers
+        provided, which you can wear on tatami floors (see <a class={link} href={rule.shoes}>taking shoes off indoors</a>).
+        The slippers are usually at the entrance of the changing rooms, where you also leave your clothes and belongings.
+      </li>
+      <li>
+        <strong>Pick the right changing room.</strong> Women’s rooms are usually marked with a red curtain or sign and
+        men’s with blue. Check the kanji to be sure: 女 (onna) for women, 男 (otoko) for men.
+      </li>
+      <li>
+        <strong>Take only the small washcloth.</strong> The small washcloths provided cover your intimate areas on the walk
+        to the bath, and they are the only thing you bring into the bathing room.
+      </li>
+      <li>
+        <strong>Wash first.</strong> Showers or washing areas sit between the changing area and the bath. Sit on a small
+        stool, wash with the shower or the bucket, and rinse until there is no trace of soap left. The bath is for
+        soaking only, which is also how japan-guide.com describes Japanese bathing: rinse outside the tub, keep soap out of
+        the bathing water.
+      </li>
+      <li>
+        <strong>Keep the towel out of the water.</strong> Do not let the washcloth touch the bath water. Put it beside the
+        bath, or balance it on your head while you soak. Do not leave it at the washing stations.
+      </li>
+      <li>
+        <strong>Pat yourself dry.</strong> When you are done, dry yourself with the towel.
+      </li>
+    </ol>
+    <p>
+      The same steps, with their sources, are on the <a class={link} href={rule.basics}>Japan page</a>.
+    </p>
+
+    <h2 class={h2}>Tattoos: it is the facility’s policy, so ask first</h2>
+    <p>
+      JNTO ties the taboo to the association of tattoos with Japanese organized crime, and adds that bathing facilities’
+      bans tend to come from a wish to avoid non-tattooed guests feeling uneasy. It presents the restrictions as decisions
+      by individual facilities, not as a national law, which is why the answer differs from one bath to the next.
+    </p>
+    <ul class="list-disc space-y-2 pl-6">
+      <li>A handful of onsen and sento advertise on a sign or their website that they are tattoo-friendly, but JNTO calls such facilities rare.</li>
+      <li>Some facilities allow smaller tattoos if the ink is covered by a bandage or wrap.</li>
+      <li>If you cannot find a tattoo-friendly public bath, JNTO suggests an inn or hotel with private onsen baths.</li>
+      <li>If there is no sign and you are unsure, ask the staff. A no-tattoo sign means the answer is no.</li>
+    </ul>
+    <p>
+      The shorter version is on the <a class={link} href={rule.tattoo}>tattoo policy rule</a>.
+    </p>
+
+    <h2 class={h2}>Questions</h2>
+    <div class="space-y-6">
+      {
+        faqs.map((f) => (
+          <div>
+            <h3 class="font-display text-xl font-semibold">{f.q}</h3>
+            <p class="mt-2">{f.a}</p>
+          </div>
+        ))
+      }
+    </div>
+
+    <h2 class={h2}>Sources</h2>
+    <ul class="list-disc space-y-1 pl-6 text-sm text-stone-600">
+      <li><a class={link} href="https://www.japan.travel/en/ph/story/onsen-etiquette/" target="_blank" rel="noopener noreferrer">Onsen etiquette – Japan National Tourism Organization (Travel Japan)</a></li>
+      <li><a class={link} href="https://www.japan.travel/en/blog/japanese-Onsen-and-ink-the-tattoo-taboo/" target="_blank" rel="noopener noreferrer">Japanese onsen and ink: the tattoo taboo – Japan National Tourism Organization (Travel Japan)</a></li>
+      <li><a class={link} href="https://www.japan-guide.com/e/e2002.html" target="_blank" rel="noopener noreferrer">Japanese bathrooms – japan-guide.com</a></li>
+    </ul>
+    <p class="text-sm text-stone-500">
+      More on Japan: <a class={link} href="/country/japan/">all Japan etiquette</a>, or every
+      <a class={link} href="/category/travel/">travel rule</a>.
+    </p>
+  </div>
+</Layout>

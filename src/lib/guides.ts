@@ -34,6 +34,17 @@ export const GUIDES: Guide[] = [
     categories: ['dining'],
     updatedAt: '2026-11-20',
   },
+  {
+    slug: 'onsen-etiquette-japan',
+    title: 'Onsen etiquette in Japan: wash first, towel out of the water, check the tattoo rule',
+    seoTitle: 'Onsen etiquette in Japan, step by step',
+    description:
+      'Wash before you get in, keep the towel out of the water, and check the tattoo policy first: how to behave at a Japanese onsen, step by step.',
+    linkText: 'Onsen etiquette in Japan, step by step',
+    countries: ['japan'],
+    categories: ['travel'],
+    updatedAt: '2026-11-30',
+  },
 ];
 
 export const guidePath = (slug: string) => `/guide/${slug}/`;
