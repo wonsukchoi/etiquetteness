@@ -4,14 +4,14 @@
 // Output goes to public/og/country/<country>.png, which astro build then
 // copies as a normal static asset — no runtime image generation, no
 // server route, consistent with the rest of this site being fully static.
-import { readFileSync, readdirSync, statSync, mkdirSync, existsSync } from 'node:fs';
+import { readFileSync, mkdirSync, existsSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import satori from 'satori';
 import { Resvg } from '@resvg/resvg-js';
-import * as yaml from 'js-yaml';
 import { CATEGORIES, CATEGORY_META, type Category } from '../src/lib/categories.ts';
 import { countryHeading } from '../src/lib/countries.ts';
+import { readRuleFiles } from './lib/rule-files.ts';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const contentDir = path.join(root, 'src/content/etiquette');
@@ -38,22 +38,9 @@ interface CountryCard {
 }
 
 function readEntries(): EntryMeta[] {
-  const entries: EntryMeta[] = [];
-  for (const country of readdirSync(contentDir)) {
-    const countryDir = path.join(contentDir, country);
-    if (!statSync(countryDir).isDirectory()) continue;
-
-    for (const file of readdirSync(countryDir)) {
-      if (!file.endsWith('.mdx')) continue;
-      const raw = readFileSync(path.join(countryDir, file), 'utf-8');
-      const match = raw.match(/^---\n([\s\S]*?)\n---/);
-      if (!match) continue;
-
-      const data = yaml.load(match[1]) as Record<string, unknown>;
-      entries.push({ country: String(data.country), category: data.category as Category });
-    }
-  }
-  return entries;
+  return readRuleFiles(contentDir).flatMap(({ data }) =>
+    data ? [{ country: String(data.country), category: data.category as Category }] : [],
+  );
 }
 
 function countryCards(entries: EntryMeta[]): CountryCard[] {
