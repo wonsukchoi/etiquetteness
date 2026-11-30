@@ -80,7 +80,7 @@ const metaDescription = toMetaDesc(description);
 
         <div class="hidden items-center gap-5 text-sm text-stone-500 lg:flex">
           {Object.entries(CATEGORY_META).map(([slug, meta]) => (
-            <a href={`/category/${slug}/`} class="hover:text-stone-900">
+            <a href={`/category/${slug}/`} class="flex min-h-11 items-center hover:text-stone-900">
               {meta.label}
             </a>
           ))}
