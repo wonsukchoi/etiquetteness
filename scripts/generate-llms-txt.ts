@@ -3,14 +3,14 @@
 // way a hand-written static file would. Rules are listed per country, linked
 // to their sections on the country pages (/country/<c>/#<slug>). Output goes to public/llms.txt,
 // which astro build then copies as a normal static asset.
-import { readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
+import { writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import * as yaml from 'js-yaml';
 import { CATEGORIES, CATEGORY_META, type Category } from '../src/lib/categories.ts';
 import { COUNTRIES, COUNTRY_META } from '../src/lib/countries.ts';
 import { compareRules, rulePath } from '../src/lib/rules.ts';
 import { GUIDES, guidePath } from '../src/lib/guides.ts';
+import { readRuleFiles } from './lib/rule-files.ts';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const contentDir = path.join(root, 'src/content/etiquette');
@@ -27,28 +27,11 @@ interface EntryMeta {
 }
 
 function readEntries(): EntryMeta[] {
-  const entries: EntryMeta[] = [];
-  for (const country of readdirSync(contentDir)) {
-    const countryDir = path.join(contentDir, country);
-    if (!statSync(countryDir).isDirectory()) continue;
-
-    for (const file of readdirSync(countryDir)) {
-      if (!file.endsWith('.mdx')) continue;
-      const raw = readFileSync(path.join(countryDir, file), 'utf-8');
-      const match = raw.match(/^---\n([\s\S]*?)\n---/);
-      if (!match) continue;
-
-      const data = yaml.load(match[1]) as Record<string, unknown>;
-      entries.push({
-        country,
-        slug: file.replace(/\.mdx$/, ''),
-        title: String(data.title),
-        summary: String(data.summary),
-        category: data.category as Category,
-        severity: data.severity as EntryMeta['severity'],
-      });
-    }
-  }
+  const entries = readRuleFiles(contentDir).flatMap(({ dir, file, data }) =>
+    data
+      ? [{ country: dir, slug: file.replace(/\.mdx$/, ''), title: data.title, summary: data.summary, category: data.category, severity: data.severity }]
+      : [],
+  );
   // Same order as the country pages: category, strict before casual, title.
   return entries.sort((a, b) => compareRules({ data: a }, { data: b }));
 }
