@@ -1,0 +1,176 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { GUIDES } from '../../lib/guides';
+import { rulePath } from '../../lib/rules';
+import { ORGANIZATION_ID, WEBSITE_ID, organizationNode, websiteNode } from '../../lib/organization';
+import { FiChevronRight } from 'react-icons/fi';
+
+// Guide drawn from the cheek-kiss rules already on the country pages, checked against and extended with the
+// sources fetched 2026-11-29 (The Local France survey, Street Smart Brazil, Cultural Atlas).
+const guide = GUIDES.find((g) => g.slug === 'cheek-kiss-greeting')!;
+
+const rule = {
+  global: rulePath('global', 'social-cheek-kissing-how-many-and-which-side'),
+  france: rulePath('france', 'social-la-bise-cheek-kiss'),
+  franceBusiness: rulePath('france', 'business-handshake-not-bise'),
+  brazil: rulePath('brazil', 'social-cheek-kissing-greeting'),
+  mexico: rulePath('mexico', 'social-greeting-handshake-cheek-kiss'),
+};
+
+const faqs = [
+  {
+    q: 'Should I greet with a cheek kiss or a handshake?',
+    a: 'Start with a handshake with someone you have just met, and in business. In Mexico the cheek kiss comes once people know each other, and in France business contacts still get a handshake. Let the other person start it.',
+  },
+  {
+    q: 'How many cheek kisses are normal in France?',
+    a: 'Two in most of France. A 2016 to 2019 survey of more than 18,600 people reported by The Local found one kiss in Belgium and about 70 percent saying one in Finistère, and four still given in parts of the north, so follow the other person’s count.',
+  },
+  {
+    q: 'Which cheek goes first?',
+    a: 'In France, most of the country starts with the right cheek, while the south-east and east start with the left. In Brazil, move to your left first, then switch to the right. In Mexico, the kiss is on the right cheek.',
+  },
+  {
+    q: 'Is it a real kiss?',
+    a: 'No. In France it is a light touch of cheeks with a kissing sound, not a kiss on the skin. In Brazil it is cheek to cheek without lip contact, with the kiss blown in the air.',
+  },
+  {
+    q: 'Do men kiss men on the cheek?',
+    a: 'It depends on the country. The Brazil source describes kisses between women or between a man and a woman and does not cover men, and the Mexico source does not say. Wikipedia’s overview lists countries where men do greet each other this way, but treat that as background and follow the local lead.',
+  },
+];
+
+const pageURL = new URL(Astro.url.pathname, Astro.site);
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Article',
+      '@id': `${pageURL}#article`,
+      headline: guide.title,
+      description: guide.description,
+      datePublished: guide.updatedAt,
+      dateModified: guide.updatedAt,
+      url: pageURL,
+      license: 'https://creativecommons.org/licenses/by-nc/4.0/',
+      mainEntityOfPage: { '@type': 'WebPage', '@id': pageURL.toString() },
+      isPartOf: { '@id': WEBSITE_ID },
+      publisher: { '@id': ORGANIZATION_ID },
+      author: { '@id': ORGANIZATION_ID },
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: faqs.map((f) => ({
+        '@type': 'Question',
+        name: f.q,
+        acceptedAnswer: { '@type': 'Answer', text: f.a },
+      })),
+    },
+    websiteNode(Astro.site!),
+    organizationNode(Astro.site!),
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: String(Astro.site) },
+        { '@type': 'ListItem', position: 2, name: 'Cheek kiss greetings', item: pageURL.toString() },
+      ],
+    },
+  ],
+};
+
+const link = 'underline decoration-stone-300 underline-offset-4 hover:text-stone-900 hover:decoration-stone-900';
+const h2 = 'mt-12 font-display text-3xl font-semibold leading-tight';
+---
+
+<Layout title={guide.seoTitle} description={guide.description} type="article">
+  <script is:inline type="application/ld+json" slot="head" set:html={JSON.stringify(jsonLd)} />
+
+  <nav aria-label="Breadcrumb" class="flex items-center gap-1.5 text-xs text-stone-500">
+    <a href="/" class="hover:text-stone-600">Home</a>
+    <FiChevronRight aria-hidden="true" size={12} />
+    <span aria-current="page">Cheek kiss greetings</span>
+  </nav>
+
+  <h1 class="mt-4 font-display text-4xl font-semibold leading-tight min-[360px]:text-5xl">{guide.title}</h1>
+  <p class="mt-4 max-w-2xl text-lg leading-relaxed text-stone-600">
+    Cheek kissing is a regional habit: the count and the starting cheek change from country to country and even town to
+    town. The rule that travels is to shake hands first, let the other person start, and match their side and count.
+    Here is what the sources say for France, Brazil and Mexico.
+  </p>
+  <p class="mt-3 text-sm text-stone-500">
+    Last updated <time datetime={guide.updatedAt}>November 29, 2026</time>
+  </p>
+
+  <div class="mt-4 max-w-2xl space-y-4 leading-relaxed text-stone-700">
+    <h2 class={h2}>The rule that travels: let them lead</h2>
+    <p>
+      Both the number of kisses and the starting cheek are regional habits, not national laws, and even locals get them
+      wrong when they move. So the safest move anywhere is the one our <a class={link} href={rule.global}>global rule</a>
+      gives: pause half a second, let the other person start the motion, and match their side and their count. Shake
+      hands first with strangers and in business.
+    </p>
+
+    <h2 class={h2}>France: la bise</h2>
+    <p>
+      Lean in, lightly touch cheeks and make a soft kissing sound, rather than an actual kiss on the skin. Two is the most
+      common count, but it varies by region. A survey of more than 18,600 people who grew up in Belgium, France or
+      Switzerland, reported by The Local, found two kisses in most of France and in French-speaking Switzerland, four still
+      given in the north (though losing ground to two), and one kiss in Belgium. About 11,000 respondents were also asked
+      which cheek goes first: the south-east and east start on the left, and the rest of France starts on the right.
+    </p>
+    <p>
+      For work, our France rules say to use a handshake rather than la bise: see
+      <a class={link} href={rule.franceBusiness}>Shake hands in business settings</a> and
+      <a class={link} href={rule.france}>Greet friends with la bise</a>.
+    </p>
+
+    <h2 class={h2}>Brazil: one or two, starting left</h2>
+    <p>
+      Street Smart Brazil puts São Paulo at one kiss, Rio de Janeiro and much of the rest of the country at two, and says
+      two is the most widely practised greeting nationally. In some smaller towns in Minas Gerais it may be three, though
+      the author says this is what they were told. Move to your left first, then switch to the right; the kiss is cheek to
+      cheek, with no lip contact, and the kiss itself is blown into the air. The source describes kisses between women or
+      between a man and a woman. See the <a class={link} href={rule.brazil}>Brazil page</a>.
+    </p>
+
+    <h2 class={h2}>Mexico: handshake first, a kiss on the right cheek later</h2>
+    <p>
+      The Cultural Atlas says a firm handshake with eye contact and a smile is the right greeting in most situations.
+      Once people know each other, Mexicans often prefer an <em>abrazo</em>, a loose embrace accompanied by a kiss on the
+      right cheek. In many Oaxaca towns a loose handshake is expected, and a kiss or embrace is not. See the
+      <a class={link} href={rule.mexico}>Mexico page</a>.
+    </p>
+
+    <h2 class={h2}>Elsewhere: not always the default</h2>
+    <p>
+      Wikipedia’s overview of cheek kissing says it is not a standard greeting in the United States, where handshakes and
+      hugs are the norm, and is less common in the UK and Ireland than in the rest of Europe. It also lists other regions
+      with their own counts, such as three kisses in the Netherlands, Switzerland and Luxembourg. Several of those
+      regional counts there are not footnoted, so we do not repeat them as rules: use them only as a hint of how much
+      the habit varies, and follow the lead of the person in front of you.
+    </p>
+
+    <h2 class={h2}>Questions</h2>
+    <div class="space-y-6">
+      {
+        faqs.map((f) => (
+          <div>
+            <h3 class="font-display text-xl font-semibold">{f.q}</h3>
+            <p class="mt-2">{f.a}</p>
+          </div>
+        ))
+      }
+    </div>
+
+    <h2 class={h2}>Sources</h2>
+    <ul class="list-disc space-y-1 pl-6 text-sm text-stone-600">
+      <li><a class={link} href="https://www.thelocal.fr/20191029/la-bise-who-to-kiss-in-france-how-many-times-and-on-which-cheek" target="_blank" rel="noopener noreferrer">La bise: who to kiss, how many times, which cheek – The Local France</a></li>
+      <li><a class={link} href="https://streetsmartbrazil.com/brazilian-greetings/" target="_blank" rel="noopener noreferrer">Brazilian Greetings Explained: Kisses, Handshakes, and Hugs – Street Smart Brazil</a></li>
+      <li><a class={link} href="https://theculturalatlas.org/mexican-culture/mexican-culture-greetings" target="_blank" rel="noopener noreferrer">Mexican Culture: Greetings – Cultural Atlas</a></li>
+      <li><a class={link} href="https://en.wikipedia.org/wiki/Cheek_kissing" target="_blank" rel="noopener noreferrer">Cheek kissing – Wikipedia (general background only)</a></li>
+    </ul>
+    <p class="text-sm text-stone-500">
+      More greeting rules: <a class={link} href="/category/social/">all social etiquette</a>.
+    </p>
+  </div>
+</Layout>
