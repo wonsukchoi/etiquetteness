@@ -5,11 +5,11 @@
 //
 // Workers static assets limits: 2,000 static rules, 1,000 characters a rule.
 // Generated from the content folder so a new rule can't be left without one.
-import { readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
+import { writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import * as yaml from 'js-yaml';
 import { legacyRulePath, rulePath } from '../src/lib/rules.ts';
+import { readRuleFiles } from './lib/rule-files.ts';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const contentDir = path.join(root, 'src/content/etiquette');
@@ -22,26 +22,17 @@ function main() {
   const lines = ['/sitemap.xml /sitemap-index.xml 200'];
   let entries = 0;
 
-  for (const dir of readdirSync(contentDir).sort()) {
-    const countryDir = path.join(contentDir, dir);
-    if (!statSync(countryDir).isDirectory()) continue;
+  for (const { dir, file, data } of readRuleFiles(contentDir)) {
+    if (!/^[a-z0-9-]+\.mdx$/.test(file)) throw new Error(`Unexpected rule file name: ${dir}/${file}`);
+    if (!data) throw new Error(`No frontmatter in ${dir}/${file}`);
 
-    for (const file of readdirSync(countryDir).sort()) {
-      if (!file.endsWith('.mdx')) continue;
-      if (!/^[a-z0-9-]+\.mdx$/.test(file)) throw new Error(`Unexpected rule file name: ${dir}/${file}`);
-      const raw = readFileSync(path.join(countryDir, file), 'utf-8');
-      const frontmatter = raw.match(/^---\n([\s\S]*?)\n---/)?.[1];
-      if (!frontmatter) throw new Error(`No frontmatter in ${dir}/${file}`);
-      const data = yaml.load(frontmatter) as Record<string, unknown>;
-
-      // The old URL came from the file's path; the section lives on the page of
-      // its `country` field (the country pages group by it).
-      const slug = file.replace(/\.mdx$/, '');
-      const from = legacyRulePath(dir, slug);
-      const to = rulePath(String(data.country), slug);
-      lines.push(`${from} ${to} 301`, `${from.replace(/\/$/, '')} ${to} 301`);
-      entries += 1;
-    }
+    // The old URL came from the file's path; the section lives on the page of
+    // its `country` field (the country pages group by it).
+    const slug = file.replace(/\.mdx$/, '');
+    const from = legacyRulePath(dir, slug);
+    const to = rulePath(data.country, slug);
+    lines.push(`${from} ${to} 301`, `${from.replace(/\/$/, '')} ${to} 301`);
+    entries += 1;
   }
 
   const sources = lines.map((line) => line.split(' ')[0]);
