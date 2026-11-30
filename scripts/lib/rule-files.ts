@@ -4,6 +4,16 @@
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import path from 'node:path';
 import * as yaml from 'js-yaml';
+import type { Category } from '../../src/lib/categories.ts';
+
+/** The frontmatter fields the build scripts read (src/content.config.ts is the source of truth). */
+export interface RuleFrontmatter {
+  title: string;
+  summary: string;
+  category: Category;
+  severity: 'strict' | 'casual';
+  country: string;
+}
 
 export interface RuleFile {
   /** Folder name under the content dir (the rule's country folder). */
@@ -11,7 +21,7 @@ export interface RuleFile {
   /** File name, e.g. "business-card-two-hands.mdx". */
   file: string;
   /** Parsed frontmatter, or undefined when the file has none. */
-  data: Record<string, unknown> | undefined;
+  data: RuleFrontmatter | undefined;
 }
 
 export function readRuleFiles(contentDir: string): RuleFile[] {
@@ -24,7 +34,7 @@ export function readRuleFiles(contentDir: string): RuleFile[] {
       if (!file.endsWith('.mdx')) continue;
       const raw = readFileSync(path.join(countryDir, file), 'utf-8');
       const frontmatter = raw.match(/^---\n([\s\S]*?)\n---/)?.[1];
-      out.push({ dir, file, data: frontmatter ? (yaml.load(frontmatter) as Record<string, unknown>) : undefined });
+      out.push({ dir, file, data: frontmatter ? (yaml.load(frontmatter) as RuleFrontmatter) : undefined });
     }
   }
   return out;
