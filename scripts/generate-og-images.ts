@@ -39,7 +39,7 @@ interface CountryCard {
 
 function readEntries(): EntryMeta[] {
   return readRuleFiles(contentDir).flatMap(({ data }) =>
-    data ? [{ country: String(data.country), category: data.category as Category }] : [],
+    data ? [{ country: data.country, category: data.category }] : [],
   );
 }
 

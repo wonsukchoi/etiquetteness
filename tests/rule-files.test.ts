@@ -19,6 +19,15 @@ describe("readRuleFiles", () => {
     }
   });
 
+  it("gives every rule string title and summary, which the scripts use without String()", () => {
+    for (const { dir, file, data } of files) {
+      assert.equal(typeof data?.title, "string", `${dir}/${file} title`);
+      assert.equal(typeof data?.summary, "string", `${dir}/${file} summary`);
+      assert.equal(typeof data?.country, "string", `${dir}/${file} country`);
+      assert.ok(["strict", "casual"].includes(data?.severity as string), `${dir}/${file} severity`);
+    }
+  });
+
   it("returns files sorted by folder, then name", () => {
     const keys = files.map((f) => `${f.dir}/${f.file}`);
     assert.deepEqual(keys, [...keys].sort());

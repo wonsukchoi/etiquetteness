@@ -1,0 +1,188 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { GUIDES } from '../../lib/guides';
+import { rulePath } from '../../lib/rules';
+import { ORGANIZATION_ID, WEBSITE_ID, organizationNode, websiteNode } from '../../lib/organization';
+import Icon from '../../components/Icon.astro';
+
+// Cross-country-style guide for one country page: restates and extends germany/travel-ruhezeit-quiet-hours
+// from primary texts (state laws, federal ministry pages). Fetched 2026-11-29; only what those pages state.
+const guide = GUIDES.find((g) => g.slug === 'ruhezeit-quiet-hours-germany')!;
+
+const rule = rulePath('germany', 'travel-ruhezeit-quiet-hours');
+
+const faqs = [
+  {
+    q: 'What are the quiet hours in Germany?',
+    a: 'There is no single national time. The state noise laws we checked (Berlin, Brandenburg and North Rhine-Westphalia) ban noise that can disturb night rest from 22:00 to 06:00. Other states and cities set their own times, so check the rules where you are staying.',
+  },
+  {
+    q: 'Is Sunday really quiet all day?',
+    a: 'In Berlin, yes: the state law (§ 3 (2)) bans noise that significantly disturbs other people on Sundays and public holidays, all day. For loud garden machines such as lawn mowers, a federal regulation bars their use in residential areas on Sundays and public holidays all day.',
+  },
+  {
+    q: 'Can I mow the lawn or use a leaf blower on a weekday evening?',
+    a: 'Not in a residential area between 20:00 and 07:00 on a working day. The federal regulation on machine noise (32. BImSchV) sets that window for lawn mowers and similar devices, and the local authority can add stricter limits.',
+  },
+  {
+    q: 'What is the fine for breaking Ruhezeit?',
+    a: 'Breaking the night-rest rule is an administrative offence (Ordnungswidrigkeit). In North Rhine-Westphalia the state law allows a fine of up to €5,000 for breaking the night-rest ban. We did not find a primary source for Berlin’s ceiling, so we do not state one.',
+  },
+  {
+    q: 'Is there a midday quiet hour?',
+    a: 'Some states and municipalities add one, but it is not a national rule. The federal environment ministry says states and municipalities have their own rules on top of the federal ones, such as midday rest.',
+  },
+];
+
+const pageURL = new URL(Astro.url.pathname, Astro.site);
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Article',
+      '@id': `${pageURL}#article`,
+      headline: guide.title,
+      description: guide.description,
+      datePublished: guide.updatedAt,
+      dateModified: guide.updatedAt,
+      url: pageURL,
+      license: 'https://creativecommons.org/licenses/by-nc/4.0/',
+      mainEntityOfPage: { '@type': 'WebPage', '@id': pageURL.toString() },
+      isPartOf: { '@id': WEBSITE_ID },
+      publisher: { '@id': ORGANIZATION_ID },
+      author: { '@id': ORGANIZATION_ID },
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: faqs.map((f) => ({
+        '@type': 'Question',
+        name: f.q,
+        acceptedAnswer: { '@type': 'Answer', text: f.a },
+      })),
+    },
+    websiteNode(Astro.site!),
+    organizationNode(Astro.site!),
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: String(Astro.site) },
+        { '@type': 'ListItem', position: 2, name: 'Ruhezeit in Germany', item: pageURL.toString() },
+      ],
+    },
+  ],
+};
+
+const link = 'underline decoration-stone-300 underline-offset-4 hover:text-stone-900 hover:decoration-stone-900';
+const h2 = 'mt-12 font-display text-3xl font-semibold leading-tight';
+---
+
+<Layout title={guide.seoTitle} description={guide.description} type="article">
+  <script is:inline type="application/ld+json" slot="head" set:html={JSON.stringify(jsonLd)} />
+
+  <nav aria-label="Breadcrumb" class="flex items-center gap-1.5 text-xs text-stone-500">
+    <a href="/" class="hover:text-stone-600">Home</a>
+    <Icon name="chevron-right" size={12} />
+    <span aria-current="page">Ruhezeit in Germany</span>
+  </nav>
+
+  <h1 class="mt-4 font-display text-4xl font-semibold leading-tight min-[360px]:text-5xl">{guide.title}</h1>
+  <p class="mt-4 max-w-2xl text-lg leading-relaxed text-stone-600">
+    Ruhezeit is not one law. Night rest, Sundays and noisy machines each come from a different rule, and states and
+    cities add their own. The hours that show up in all the state laws we checked: no noise likely to disturb night rest
+    from 22:00 to 06:00, plus a full day of quiet on Sundays and public holidays.
+  </p>
+  <p class="mt-3 text-sm text-stone-500">
+    Last updated <time datetime={guide.updatedAt}>November 29, 2026</time>
+  </p>
+
+  <div class="mt-4 max-w-2xl space-y-4 leading-relaxed text-stone-700">
+    <h2 class={h2}>There is no single national Ruhezeit</h2>
+    <p>
+      <em>Ruhezeit</em> (quiet time) is a name for several separate rules. There is no one national law that sets the hours.
+      Night-time noise is handled by each state’s immission-protection law, Sunday and holiday quiet by state law and
+      local ordinances, and noisy garden and workshop machines by one federal regulation. Cities and municipalities can add
+      their own rules on top. Our short rule for travellers is on the <a class={link} href={rule}>Germany page</a>; this
+      guide shows where the numbers come from.
+    </p>
+
+    <h2 class={h2}>Night rest: 22:00 to 06:00</h2>
+    <p>The states we checked all use the same night window.</p>
+    <ul class="list-disc space-y-2 pl-6">
+      <li>
+        <strong>North Rhine-Westphalia:</strong> § 9 of the state immission-protection act says that from 22 to 6 hours,
+        activities that are likely to disturb night rest are forbidden. Breaking the rule can be fined up to €5,000 (§ 17).
+      </li>
+      <li>
+        <strong>Brandenburg:</strong> § 10 of its act uses the same wording: from 22:00 to 06:00, activities likely to
+        disturb night rest are forbidden.
+      </li>
+      <li>
+        <strong>Berlin:</strong> <a class={link} href="https://www.berlin.de/sen/justiz/service/gesetze-und-verordnungen/2023/ausgabe-nr-33-vom-20122023-s-401-420.pdf" target="_blank" rel="noopener noreferrer">§ 3 of the state act</a> bans, from 22:00 to 06:00 (the night period set in § 1 (3)), noise that can significantly disturb another person. Its general rule against avoidable noise that seriously disturbs the
+        neighbourhood is § 117 of the federal administrative-offences act.
+      </li>
+    </ul>
+    <p>
+      The test in the NRW and Brandenburg wording is “likely to disturb”, so the noise does not have to wake anyone for
+      the rule to apply. Both laws also list exceptions, for example outdoor restaurant service in NRW until 24:00 and
+      harvest work in Brandenburg, so a neighbour’s late barbecue is not always a violation.
+    </p>
+
+    <h2 class={h2}>Sundays and public holidays</h2>
+    <p>
+      Berlin’s § 3 (2) bans noise that significantly disturbs other people on Sundays and statutory public holidays, all
+      day. Federal rules treat Sundays the same way for machines: lawn mowers and many
+      other devices may not be used in residential areas on Sundays and public holidays, all day (see below). Our rule
+      page also mentions bottle recycling; the sources above do not cover glass containers, so check your municipality’s
+      waste notice.
+    </p>
+
+    <h2 class={h2}>Garden and workshop machines: a federal rule</h2>
+    <p>
+      The federal regulation on device and machine noise (32. BImSchV) covers 57 types of device, including lawn mowers,
+      leaf blowers, hedge trimmers and chainsaws, whether electric or combustion-powered. In residential areas, the
+      federal environment ministry says they may not be used on Sundays and public holidays at all, and not between
+      20:00 and 07:00 on working days. The competent authority can add restrictions for a particular case.
+    </p>
+
+    <h2 class={h2}>Cities and states add their own</h2>
+    <p>
+      The federal ministry notes that states and municipalities keep their own rules next to the federal ones, for example
+      midday rest. In Bavaria, the state’s environment-pact site says municipalities can issue their own noise ordinances
+      under Article 14 of the Bavarian immission-protection act, and where such an ordinance is stricter for household and
+      garden work, the stricter limit applies. So the safe habit is to read the Hausordnung (house rules) and the city’s
+      notice, not just the state law.
+    </p>
+
+    <h2 class={h2}>What visitors should do</h2>
+    <ul class="list-disc space-y-2 pl-6">
+      <li>Treat 22:00 to 06:00 as silent hours for anything loud: music, drilling, vacuuming, parties.</li>
+      <li>Treat Sundays and public holidays as quiet all day, especially for machines.</li>
+      <li>On working days, skip lawn mowers and leaf blowers before 07:00 and after 20:00.</li>
+      <li>In a rental or a hotel, the Hausordnung and local notices can be stricter than the law: follow the stricter one.</li>
+    </ul>
+
+    <h2 class={h2}>Questions</h2>
+    <div class="space-y-6">
+      {
+        faqs.map((f) => (
+          <div>
+            <h3 class="font-display text-xl font-semibold">{f.q}</h3>
+            <p class="mt-2">{f.a}</p>
+          </div>
+        ))
+      }
+    </div>
+
+    <h2 class={h2}>Sources</h2>
+    <ul class="list-disc space-y-1 pl-6 text-sm text-stone-600">
+      <li><a class={link} href="https://recht.nrw.de/lrgv/gesetz/16032024-gesetz-zum-schutz-vor-luftverunreinigungen-geraeuschen-und-aehnlichen/" target="_blank" rel="noopener noreferrer">Landes-Immissionsschutzgesetz NRW (§ 9 Schutz der Nachtruhe, § 17 fines) – recht.nrw.de</a></li>
+      <li><a class={link} href="https://bravors.brandenburg.de/gesetze/limschg/10" target="_blank" rel="noopener noreferrer">Landesimmissionsschutzgesetz Brandenburg, § 10 Nachtruhe – bravors.brandenburg.de</a></li>
+      <li><a class={link} href="https://www.berlin.de/sen/justiz/service/gesetze-und-verordnungen/2023/ausgabe-nr-33-vom-20122023-s-401-420.pdf" target="_blank" rel="noopener noreferrer">Landes-Immissionsschutzgesetz Berlin (§ 1 (3), § 3 Nacht-, Sonn- und Feiertagsruhe), Gesetz- und Verordnungsblatt 2023, Nr. 33 – berlin.de</a></li>
+      <li><a class={link} href="https://www.bundesumweltministerium.de/themen/laerm/themenbereiche-laerm/geraete-und-maschinenlaerm" target="_blank" rel="noopener noreferrer">Lärmschutz: Geräte- und Maschinenlärm (32. BImSchV) – Federal Environment Ministry</a></li>
+      <li><a class={link} href="https://www.umweltpakt.bayern.de/laerm/faq/353/laermschutz-ruhezeiten-in-wohngebieten" target="_blank" rel="noopener noreferrer">Lärmschutz: Ruhezeiten in Wohngebieten – Umweltpakt Bayern</a></li>
+    </ul>
+    <p class="text-sm text-stone-500">
+      Related: <a class={link} href={rule}>the Ruhezeit rule on the Germany page</a> and <a class={link} href="/category/travel/">all travel etiquette</a>.
+    </p>
+  </div>
+</Layout>
