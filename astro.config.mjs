@@ -9,7 +9,6 @@ import tailwindcss from '@tailwindcss/vite';
 import sitemap from '@astrojs/sitemap';
 
 import mdx from '@astrojs/mdx';
-import react from '@astrojs/react';
 
 // Reads each entry's `updatedAt` frontmatter directly from disk (rather than via
 // astro:content, which isn't available yet at config-eval time) so the sitemap can
@@ -54,6 +53,8 @@ function readEtiquetteLastmods() {
   // Cross-country guides (src/lib/guides.ts) carry the date they were written, as astro.config
   // cannot import TypeScript; keep these in step with GUIDES[].updatedAt.
   lastmodByPath.set('/guide/chopstick-etiquette/', new Date('2026-11-20').toISOString());
+  lastmodByPath.set('/guide/ruhezeit-quiet-hours-germany/', new Date('2026-11-29').toISOString());
+  lastmodByPath.set('/guide/cheek-kiss-greeting/', new Date('2026-11-29').toISOString());
 
   return { lastmodByPath, siteLastmod };
 }
@@ -79,7 +80,6 @@ export default defineConfig({
         return { ...item, lastmod };
       }
     }),
-    mdx(),
-    react()
+    mdx()
   ]
 });
