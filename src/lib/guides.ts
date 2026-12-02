@@ -56,6 +56,28 @@ export const GUIDES: Guide[] = [
     categories: ['dining'],
     updatedAt: '2026-11-30',
   },
+  {
+    slug: 'ruhezeit-quiet-hours-germany',
+    title: 'Ruhezeit in Germany: quiet hours by state, city and Sunday',
+    seoTitle: 'Ruhezeit: quiet hours in Germany',
+    description:
+      'Ruhezeit is set by state law and city rules, not one national law. The 22:00 to 06:00 night rule, Sundays, garden machines and who decides.',
+    linkText: 'Ruhezeit: quiet hours in Germany, by state and city',
+    countries: ['germany'],
+    categories: ['travel'],
+    updatedAt: '2026-11-29',
+  },
+  {
+    slug: 'cheek-kiss-greeting',
+    title: 'Cheek kiss greetings: how many kisses and which cheek, by country',
+    seoTitle: 'Cheek kiss greeting by country',
+    description:
+      'How many cheek kisses to give and which cheek goes first in France, Brazil and Mexico, when a handshake is the better start, and why to follow their lead.',
+    linkText: 'Cheek kiss greetings: how many and which cheek',
+    countries: ['france', 'brazil', 'mexico', 'global'],
+    categories: ['social'],
+    updatedAt: '2026-11-29',
+  },
 ];
 
 export const guidePath = (slug: string) => `/guide/${slug}/`;

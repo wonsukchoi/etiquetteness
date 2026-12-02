@@ -30,7 +30,7 @@ function main() {
     // its `country` field (the country pages group by it).
     const slug = file.replace(/\.mdx$/, '');
     const from = legacyRulePath(dir, slug);
-    const to = rulePath(String(data.country), slug);
+    const to = rulePath(data.country, slug);
     lines.push(`${from} ${to} 301`, `${from.replace(/\/$/, '')} ${to} 301`);
     entries += 1;
   }
