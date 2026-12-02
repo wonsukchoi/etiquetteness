@@ -6,7 +6,7 @@ import '@fontsource-variable/inter';
 import '../styles/global.css';
 import { CATEGORY_META } from '../lib/categories';
 import { toMetaDesc } from '../lib/seo';
-import { FiSearch, FiGithub, FiMail, FiMenu, FiX } from 'react-icons/fi';
+import Icon from '../components/Icon.astro';
 
 interface Props {
   title: string;
@@ -85,7 +85,7 @@ const metaDescription = toMetaDesc(description);
             </a>
           ))}
           <a href="/search/" class="flex min-h-11 items-center gap-1.5 font-medium text-stone-900" aria-label="Search">
-            <FiSearch aria-hidden="true" size={15} />
+            <Icon name="search" size={15} />
             Search
           </a>
         </div>
@@ -98,8 +98,8 @@ const metaDescription = toMetaDesc(description);
           aria-controls="mobile-menu"
           aria-label="Open menu"
         >
-          <FiMenu id="mobile-menu-icon-open" aria-hidden="true" size={22} />
-          <FiX id="mobile-menu-icon-close" aria-hidden="true" size={22} className="hidden" />
+          <Icon name="menu" id="mobile-menu-icon-open" size={22} />
+          <Icon name="x" id="mobile-menu-icon-close" size={22} class="hidden" />
         </button>
       </nav>
 
@@ -111,7 +111,7 @@ const metaDescription = toMetaDesc(description);
             </a>
           ))}
           <a href="/search/" class="flex min-h-12 items-center gap-2 font-medium text-stone-900" aria-label="Search">
-            <FiSearch aria-hidden="true" size={15} />
+            <Icon name="search" size={15} />
             Search
           </a>
         </div>
@@ -152,7 +152,7 @@ const metaDescription = toMetaDesc(description);
               aria-label="Contribute on GitHub"
               rel="noopener noreferrer"
             >
-              <FiGithub aria-hidden="true" size={16} />
+              <Icon name="github" size={16} />
               GitHub
             </a>
             <a
@@ -160,7 +160,7 @@ const metaDescription = toMetaDesc(description);
               class="flex min-h-11 items-center gap-1.5 hover:text-white"
               aria-label="Email Etiquetteness"
             >
-              <FiMail aria-hidden="true" size={16} />
+              <Icon name="mail" size={16} />
               Contact
             </a>
           </div>

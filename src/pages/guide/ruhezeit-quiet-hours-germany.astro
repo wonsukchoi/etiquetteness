@@ -3,7 +3,7 @@ import Layout from '../../layouts/Layout.astro';
 import { GUIDES } from '../../lib/guides';
 import { rulePath } from '../../lib/rules';
 import { ORGANIZATION_ID, WEBSITE_ID, organizationNode, websiteNode } from '../../lib/organization';
-import { FiChevronRight } from 'react-icons/fi';
+import Icon from '../../components/Icon.astro';
 
 // Cross-country-style guide for one country page: restates and extends germany/travel-ruhezeit-quiet-hours
 // from primary texts (state laws, federal ministry pages). Fetched 2026-11-29; only what those pages state.
@@ -81,7 +81,7 @@ const h2 = 'mt-12 font-display text-3xl font-semibold leading-tight';
 
   <nav aria-label="Breadcrumb" class="flex items-center gap-1.5 text-xs text-stone-500">
     <a href="/" class="hover:text-stone-600">Home</a>
-    <FiChevronRight aria-hidden="true" size={12} />
+    <Icon name="chevron-right" size={12} />
     <span aria-current="page">Ruhezeit in Germany</span>
   </nav>
 
