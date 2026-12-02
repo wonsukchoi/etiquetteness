@@ -53,6 +53,8 @@ function readEtiquetteLastmods() {
   // Cross-country guides (src/lib/guides.ts) carry the date they were written, as astro.config
   // cannot import TypeScript; keep these in step with GUIDES[].updatedAt.
   lastmodByPath.set('/guide/chopstick-etiquette/', new Date('2026-11-20').toISOString());
+  lastmodByPath.set('/guide/ruhezeit-quiet-hours-germany/', new Date('2026-11-29').toISOString());
+  lastmodByPath.set('/guide/cheek-kiss-greeting/', new Date('2026-11-29').toISOString());
 
   return { lastmodByPath, siteLastmod };
 }

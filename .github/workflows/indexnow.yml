@@ -1,0 +1,46 @@
+name: IndexNow
+
+# Real deploys only: Cloudflare Workers Builds deploys the `production` branch on push. This waits for that
+# deploy to finish, then tells IndexNow (Bing, Naver, Yandex) about the pages whose sitemap lastmod is recent.
+# The key is public by design (it is served at the site root), so no secret is needed.
+on:
+  push:
+    branches: [production]
+
+concurrency:
+  group: indexnow
+  cancel-in-progress: false
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    timeout-minutes: 20
+    permissions:
+      checks: read
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Wait for the Cloudflare deploy
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for i in $(seq 1 30); do
+            state=$(gh api "repos/${{ github.repository }}/commits/${{ github.sha }}/check-runs" \
+              --jq '[.check_runs[] | select(.name | startswith("Workers Builds"))] | map(.status + ":" + (.conclusion // "")) | first // "none"')
+            echo "Workers Builds: $state"
+            case "$state" in
+              completed:success) exit 0 ;;
+              completed:*) echo "Deploy did not succeed, skipping ping"; exit 1 ;;
+            esac
+            sleep 30
+          done
+          echo "Timed out waiting for the deploy, skipping ping"; exit 1
+
+      - name: Ping IndexNow
+        run: npx --yes tsx@4 scripts/indexnow-ping.ts
