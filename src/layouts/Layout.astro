@@ -62,6 +62,20 @@ const metaDescription = toMetaDesc(description);
     <meta name="twitter:description" content={metaDescription} />
     <meta name="twitter:image" content={ogImageURL} />
     <script is:inline defer src="https://analytics.wonsukchoi.com/script.js" data-website-id="ed6491aa-d209-466a-9124-919d90023a0b"></script>
+    <!-- GlitchTip (Sentry-compatible) browser error reporting: errors only, no tracing, no replay. /vendor/sentry-10.78.0.min.js is the unmodified official Sentry browser bundle 10.78.0, self-hosted (sha384-5/nIGpuat0ibsfxpyjRqSdTH87b7gz39FKNgRmCjSBU1CZ4e0MjlG40zWTQEYtXw). -->
+    <script is:inline defer src="/vendor/sentry-10.78.0.min.js" integrity="sha384-5/nIGpuat0ibsfxpyjRqSdTH87b7gz39FKNgRmCjSBU1CZ4e0MjlG40zWTQEYtXw" crossorigin="anonymous"></script>
+    <script is:inline>
+      // Deferred scripts run before DOMContentLoaded, so the SDK is loaded by then.
+      window.addEventListener('DOMContentLoaded', function () {
+        if (window.Sentry) {
+          Sentry.init({
+            dsn: 'https://5402a78595c248bba7debb8fb45568cb@errors.wonsukchoi.com/11',
+            environment: 'production',
+            tracesSampleRate: 0,
+          });
+        }
+      });
+    </script>
     <slot name="head" />
   </head>
   <body class="min-h-screen bg-[#fbf9f6] text-stone-900">
