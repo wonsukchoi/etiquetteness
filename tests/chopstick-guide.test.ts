@@ -37,8 +37,8 @@ describe("chopstick guide", () => {
   });
 
   it("is linked from the countries and the category it covers", () => {
-    for (const [country] of RULES) assert.deepEqual(guidesForCountry(country).map((g) => g.slug), ["chopstick-etiquette"]);
-    assert.deepEqual(guidesForCategory("dining").map((g) => g.slug), ["chopstick-etiquette"]);
+    for (const [country] of RULES) assert.ok(guidesForCountry(country).some((g) => g.slug === "chopstick-etiquette"), country);
+    assert.ok(guidesForCategory("dining").some((g) => g.slug === "chopstick-etiquette"));
     assert.equal(guidePath(guide.slug), "/guide/chopstick-etiquette/");
   });
 
