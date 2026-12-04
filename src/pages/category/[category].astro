@@ -4,7 +4,7 @@ import EntryCard from '../../components/EntryCard.astro';
 import CategoryPills from '../../components/CategoryPills.astro';
 import CountryPills from '../../components/CountryPills.astro';
 import { CATEGORIES, CATEGORY_META, type Category } from '../../lib/categories';
-import { WEBSITE_ID } from '../../lib/organization';
+import { WEBSITE_ID, organizationNode, websiteNode } from '../../lib/organization';
 import { rulePath, ruleSlug } from '../../lib/rules';
 import { guidePath, guidesForCategory } from '../../lib/guides';
 import { getCollection } from 'astro:content';
@@ -25,6 +25,8 @@ const pageURL = new URL(Astro.url.pathname, Astro.site);
 const jsonLd = {
   '@context': 'https://schema.org',
   '@graph': [
+    organizationNode(Astro.site!),
+    websiteNode(Astro.site!),
     {
       '@type': 'CollectionPage',
       '@id': `${pageURL}#webpage`,
