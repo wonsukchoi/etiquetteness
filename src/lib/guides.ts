@@ -46,6 +46,17 @@ export const GUIDES: Guide[] = [
     updatedAt: '2026-11-30',
   },
   {
+    slug: 'tipping-in-japan',
+    title: 'Tipping in Japan: pay the bill, and the few exceptions',
+    seoTitle: 'Tipping in Japan: do you tip?',
+    description:
+      'You do not need to tip in Japan. What that means in restaurants, taxis, hotels and ryokan, when a tip may be accepted, and how to hand it over.',
+    linkText: 'Tipping in Japan: when not to, and the exceptions',
+    countries: ['japan'],
+    categories: ['dining'],
+    updatedAt: '2026-12-04',
+  },
+  {
     slug: 'tipping-in-europe',
     title: 'Tipping in Europe: what to leave in Germany, France, Italy, Spain and more',
     seoTitle: 'Tipping in Europe, country by country',
