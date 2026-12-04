@@ -55,6 +55,7 @@ function readEtiquetteLastmods() {
   lastmodByPath.set('/guide/chopstick-etiquette/', new Date('2026-11-20').toISOString());
   lastmodByPath.set('/guide/onsen-etiquette-japan/', new Date('2026-11-30').toISOString());
   lastmodByPath.set('/guide/tipping-in-japan/', new Date('2026-12-04').toISOString());
+  lastmodByPath.set('/guide/tipping-in-mexico/', new Date('2026-12-04').toISOString());
   lastmodByPath.set('/guide/tipping-in-europe/', new Date('2026-11-30').toISOString());
   lastmodByPath.set('/guide/ruhezeit-quiet-hours-germany/', new Date('2026-11-29').toISOString());
   lastmodByPath.set('/guide/cheek-kiss-greeting/', new Date('2026-11-29').toISOString());

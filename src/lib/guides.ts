@@ -57,6 +57,17 @@ export const GUIDES: Guide[] = [
     updatedAt: '2026-12-04',
   },
   {
+    slug: 'tipping-in-mexico',
+    title: 'Tipping in Mexico: how much to leave, in pesos',
+    seoTitle: 'Tipping in Mexico: how much to tip',
+    description:
+      'A tip in Mexico is voluntary but widely given. Published amounts for restaurants, bars, hotels, tours and taxis, and what to check on the bill.',
+    linkText: 'Tipping in Mexico: how much, and the bill to check',
+    countries: ['mexico'],
+    categories: ['dining'],
+    updatedAt: '2026-12-04',
+  },
+  {
     slug: 'tipping-in-europe',
     title: 'Tipping in Europe: what to leave in Germany, France, Italy, Spain and more',
     seoTitle: 'Tipping in Europe, country by country',
