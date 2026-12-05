@@ -9,11 +9,12 @@ import tailwindcss from '@tailwindcss/vite';
 import sitemap from '@astrojs/sitemap';
 
 import mdx from '@astrojs/mdx';
-import react from '@astrojs/react';
 
 // Reads each entry's `updatedAt` frontmatter directly from disk (rather than via
 // astro:content, which isn't available yet at config-eval time) so the sitemap can
-// carry a real per-page <lastmod> instead of omitting it.
+// carry a real per-page <lastmod> instead of omitting it. Rules have no pages of
+// their own (they are sections of the country pages), so only the home, category
+// and country pages get one.
 function readEtiquetteLastmods() {
   const contentDir = fileURLToPath(new URL('./src/content/etiquette', import.meta.url));
   const entries = [];
@@ -30,7 +31,7 @@ function readEtiquetteLastmods() {
       const updatedAtRaw = frontmatter.match(/^updatedAt:\s*(\S+)/m)?.[1];
       const updatedAt = updatedAtRaw ? new Date(updatedAtRaw).toISOString() : undefined;
 
-      entries.push({ country: country.name, category, slug: file.replace(/\.mdx$/, ''), updatedAt });
+      entries.push({ country: country.name, category, updatedAt });
     }
   }
 
@@ -41,17 +42,23 @@ function readEtiquetteLastmods() {
 
   const lastmodByPath = new Map();
   lastmodByPath.set('/', siteLastmod);
-  lastmodByPath.set('/search/', siteLastmod);
 
-  for (const e of entries) {
-    lastmodByPath.set(`/etiquette/${e.country}/${e.slug}/`, e.updatedAt ?? siteLastmod);
-  }
   for (const category of new Set(entries.map((e) => e.category))) {
     lastmodByPath.set(`/category/${category}/`, latestOf(entries.filter((e) => e.category === category)));
   }
   for (const country of new Set(entries.map((e) => e.country))) {
     lastmodByPath.set(`/country/${country}/`, latestOf(entries.filter((e) => e.country === country)));
   }
+
+  // Cross-country guides (src/lib/guides.ts) carry the date they were written, as astro.config
+  // cannot import TypeScript; keep these in step with GUIDES[].updatedAt.
+  lastmodByPath.set('/guide/chopstick-etiquette/', new Date('2026-11-20').toISOString());
+  lastmodByPath.set('/guide/onsen-etiquette-japan/', new Date('2026-11-30').toISOString());
+  lastmodByPath.set('/guide/tipping-in-japan/', new Date('2026-12-04').toISOString());
+  lastmodByPath.set('/guide/tipping-in-mexico/', new Date('2026-12-04').toISOString());
+  lastmodByPath.set('/guide/tipping-in-europe/', new Date('2026-11-30').toISOString());
+  lastmodByPath.set('/guide/ruhezeit-quiet-hours-germany/', new Date('2026-11-29').toISOString());
+  lastmodByPath.set('/guide/cheek-kiss-greeting/', new Date('2026-11-29').toISOString());
 
   return { lastmodByPath, siteLastmod };
 }
@@ -69,12 +76,14 @@ export default defineConfig({
 
   integrations: [
     sitemap({
+      // /search/ is a search box with no content of its own; it is noindex
+      // (search.astro), so it stays out of the sitemap too.
+      filter: (page) => new URL(page).pathname !== '/search/',
       serialize(item) {
         const lastmod = lastmodByPath.get(new URL(item.url).pathname) ?? siteLastmod;
         return { ...item, lastmod };
       }
     }),
-    mdx(),
-    react()
+    mdx()
   ]
 });

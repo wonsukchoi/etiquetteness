@@ -14,7 +14,7 @@ const jsonLd = {
   '@type': 'AboutPage',
   name: 'About Etiquetteness',
   description,
-  url: new URL('/about', Astro.site),
+  url: new URL('/about/', Astro.site),
 };
 ---
 
@@ -22,7 +22,7 @@ const jsonLd = {
   <script is:inline type="application/ld+json" slot="head" set:html={JSON.stringify(jsonLd)} />
 
   <div class="max-w-2xl">
-    <h1 class="font-display text-5xl font-semibold">About Etiquetteness</h1>
+    <h1 class="font-display text-4xl font-semibold min-[360px]:text-5xl">About Etiquetteness</h1>
     <p class="mt-4 text-lg text-stone-600">
       Most travel advice tells you what to see. Almost none of it tells you which hand to
       pour with, or why leaving your chopsticks standing in a bowl of rice can genuinely
@@ -30,7 +30,7 @@ const jsonLd = {
       knowledge: the unwritten rules people expect visitors to already know.
     </p>
 
-    <p class="mt-10 text-sm font-medium uppercase tracking-[0.2em] text-stone-400">
+    <p class="mt-10 text-sm font-medium uppercase tracking-[0.2em] text-stone-500">
       Currently {entries.length} rules across {countryCount} countries
     </p>
 
@@ -44,9 +44,7 @@ const jsonLd = {
     </p>
     <p class="mt-4 text-stone-600">
       Sources get things wrong sometimes, and secondhand travel-blog etiquette advice has a
-      way of copying the same error from site to site. Where possible, entries get checked
-      against someone who actually grew up with the custom in question, rather than taken
-      at face value from a single article.
+      way of copying the same error from site to site.
     </p>
 
     <h2 class="mt-14 font-display text-2xl font-semibold">If something here is wrong</h2>
@@ -61,6 +59,6 @@ const jsonLd = {
       The code and content are open source — open a pull request or an issue on <a href="https://github.com/wonsukchoi/etiquetteness" class="underline decoration-stone-300 underline-offset-4 hover:decoration-stone-900">GitHub</a>, or just email <a href="mailto:wonsukchoi97@gmail.com" class="underline decoration-stone-300 underline-offset-4 hover:decoration-stone-900">wonsukchoi97@gmail.com</a>.
     </p>
 
-    <ArrowButton href="/" class="mt-10">Browse all entries</ArrowButton>
+    <ArrowButton href="/" class="mt-10">Browse all rules</ArrowButton>
   </div>
 </Layout>
