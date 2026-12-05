@@ -46,6 +46,28 @@ export const GUIDES: Guide[] = [
     updatedAt: '2026-11-30',
   },
   {
+    slug: 'tipping-in-japan',
+    title: 'Tipping in Japan: pay the bill, and the few exceptions',
+    seoTitle: 'Tipping in Japan: do you tip?',
+    description:
+      'You do not need to tip in Japan. What that means in restaurants, taxis, hotels and ryokan, when a tip may be accepted, and how to hand it over.',
+    linkText: 'Tipping in Japan: when not to, and the exceptions',
+    countries: ['japan'],
+    categories: ['dining'],
+    updatedAt: '2026-12-04',
+  },
+  {
+    slug: 'tipping-in-mexico',
+    title: 'Tipping in Mexico: how much to leave, in pesos',
+    seoTitle: 'Tipping in Mexico: how much to tip',
+    description:
+      'A tip in Mexico is voluntary but widely given. Published amounts for restaurants, bars, hotels, tours and taxis, and what to check on the bill.',
+    linkText: 'Tipping in Mexico: how much, and the bill to check',
+    countries: ['mexico'],
+    categories: ['dining'],
+    updatedAt: '2026-12-04',
+  },
+  {
     slug: 'tipping-in-europe',
     title: 'Tipping in Europe: what to leave in Germany, France, Italy, Spain and more',
     seoTitle: 'Tipping in Europe, country by country',
