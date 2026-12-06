@@ -35,6 +35,50 @@ export const GUIDES: Guide[] = [
     updatedAt: '2026-11-20',
   },
   {
+    slug: 'onsen-etiquette-japan',
+    title: 'Onsen etiquette in Japan: wash first, towel out of the water, check the tattoo rule',
+    seoTitle: 'Onsen etiquette in Japan, step by step',
+    description:
+      'Wash before you get in, keep the towel out of the water, and check the tattoo policy first: how to behave at a Japanese onsen, step by step.',
+    linkText: 'Onsen etiquette in Japan, step by step',
+    countries: ['japan'],
+    categories: ['travel'],
+    updatedAt: '2026-11-30',
+  },
+  {
+    slug: 'tipping-in-japan',
+    title: 'Tipping in Japan: pay the bill, and the few exceptions',
+    seoTitle: 'Tipping in Japan: do you tip?',
+    description:
+      'You do not need to tip in Japan. What that means in restaurants, taxis, hotels and ryokan, when a tip may be accepted, and how to hand it over.',
+    linkText: 'Tipping in Japan: when not to, and the exceptions',
+    countries: ['japan'],
+    categories: ['dining'],
+    updatedAt: '2026-12-04',
+  },
+  {
+    slug: 'tipping-in-mexico',
+    title: 'Tipping in Mexico: how much to leave, in pesos',
+    seoTitle: 'Tipping in Mexico: how much to tip',
+    description:
+      'A tip in Mexico is voluntary but widely given. Published amounts for restaurants, bars, hotels, tours and taxis, and what to check on the bill.',
+    linkText: 'Tipping in Mexico: how much, and the bill to check',
+    countries: ['mexico'],
+    categories: ['dining'],
+    updatedAt: '2026-12-04',
+  },
+  {
+    slug: 'tipping-in-europe',
+    title: 'Tipping in Europe: what to leave in Germany, France, Italy, Spain and more',
+    seoTitle: 'Tipping in Europe, country by country',
+    description:
+      'How much to tip in Germany, France, Italy, Spain, Switzerland and the Netherlands, in each tourism board’s own words, and what the bill already includes.',
+    linkText: 'Tipping in Europe, country by country',
+    countries: ['germany', 'france', 'italy', 'united-kingdom'],
+    categories: ['dining'],
+    updatedAt: '2026-11-30',
+  },
+  {
     slug: 'ruhezeit-quiet-hours-germany',
     title: 'Ruhezeit in Germany: quiet hours by state, city and Sunday',
     seoTitle: 'Ruhezeit: quiet hours in Germany',
