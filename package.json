@@ -36,7 +36,7 @@
     "js-yaml": "^5.5.0",
     "satori": "^0.64.3",
     "tsx": "^4.23.15",
-    "typescript": "^6.0.3"
+    "typescript": "^7.0.2"
   },
   "overrides": {
     "@tailwindcss/typography": {
