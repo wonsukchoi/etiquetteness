@@ -59,6 +59,7 @@ function readEtiquetteLastmods() {
   lastmodByPath.set('/guide/tipping-in-europe/', new Date('2026-11-30').toISOString());
   lastmodByPath.set('/guide/ruhezeit-quiet-hours-germany/', new Date('2026-11-29').toISOString());
   lastmodByPath.set('/guide/cheek-kiss-greeting/', new Date('2026-11-29').toISOString());
+  lastmodByPath.set('/guide/business-etiquette-around-the-world/', new Date('2026-12-12').toISOString());
 
   return { lastmodByPath, siteLastmod };
 }
