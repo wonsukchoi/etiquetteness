@@ -100,6 +100,17 @@ export const GUIDES: Guide[] = [
     categories: ['social'],
     updatedAt: '2026-11-29',
   },
+  {
+    slug: 'business-etiquette-around-the-world',
+    title: 'Business etiquette around the world: cards, greetings and punctuality by country',
+    seoTitle: 'Business etiquette around the world',
+    description:
+      'Greet the senior person first, give cards with both hands, expect small talk before the agenda: business etiquette in Japan, Germany, India and more.',
+    linkText: 'Business etiquette around the world, by country',
+    countries: ['japan', 'china', 'korea', 'germany', 'india', 'mexico', 'saudi-arabia', 'united-kingdom'],
+    categories: ['business'],
+    updatedAt: '2026-12-12',
+  },
 ];
 
 export const guidePath = (slug: string) => `/guide/${slug}/`;
