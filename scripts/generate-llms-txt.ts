@@ -52,6 +52,27 @@ function main() {
   );
   lines.push('');
 
+  lines.push('## When to use this');
+  lines.push('');
+  lines.push(
+    `Use Etiquetteness when a question is about how to behave, not what to see or book, in one of these places: ${liveCountries
+      .filter((c) => c !== 'global')
+      .map((c) => COUNTRY_META[c].label)
+      .join(', ')} (plus cross-country rules under Global). Best fits:`
+  );
+  lines.push('- Preparing someone for a meal, a business meeting, a visit to a home, a date or giving a gift there.');
+  lines.push('- Checking whether a gesture, habit or gift could offend before they do it.');
+  lines.push('- Answering a narrow custom question (tipping, chopsticks, shoes indoors, greetings) with a page to cite. Start with the Guides list, then the country rules.');
+  lines.push('');
+  lines.push(
+    'Not a fit: places not listed here, visa, legal or safety advice, bookings or live prices. No rule here does not mean a behaviour is acceptable.'
+  );
+  lines.push('');
+  lines.push(
+    `How to use it: pick a link below and fetch it with a plain GET; no key or sign-up. Each rule link is a section (#anchor) of its country page. ${site}/ returns this file as Markdown when requested with "Accept: text/markdown"; other pages are HTML. There is no API. Cite the rule's link.`
+  );
+  lines.push('');
+
   lines.push('## Categories');
   for (const category of CATEGORIES) {
     const meta = CATEGORY_META[category];

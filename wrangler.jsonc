@@ -2,8 +2,13 @@
 	"$schema": "./node_modules/wrangler/config-schema.json",
 	"compatibility_date": "2026-08-31",
 	"name": "etiquetteness",
+	"main": "./worker/index.ts",
 	"assets": {
 		"directory": "./dist",
+		"binding": "ASSETS",
+		// Only the home page runs the Worker (Markdown negotiation). Keep this list narrow:
+		// every match is a billed Worker request, everything else is free static serving.
+		"run_worker_first": ["/"],
 		// Serve dist/404.html (src/pages/404.astro) for unknown URLs. The default, "none",
 		// answers with an empty 404 body, so a lost visitor saw a blank page.
 		"not_found_handling": "404-page"
