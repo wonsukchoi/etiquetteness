@@ -111,6 +111,17 @@ export const GUIDES: Guide[] = [
     categories: ['business'],
     updatedAt: '2026-12-12',
   },
+  {
+    slug: 'tipping-in-the-usa',
+    title: 'Tipping etiquette in the USA: restaurants, takeout, rideshare and more',
+    seoTitle: 'Tipping etiquette in the USA',
+    description:
+      'Tip 15 to 20% before tax at a US sit-down restaurant. What to leave for takeout, delivery, bars, taxis and hotels, and when a tip is optional.',
+    linkText: 'Tipping etiquette in the USA',
+    countries: ['global'],
+    categories: ['dining'],
+    updatedAt: '2026-12-12',
+  },
 ];
 
 export const guidePath = (slug: string) => `/guide/${slug}/`;

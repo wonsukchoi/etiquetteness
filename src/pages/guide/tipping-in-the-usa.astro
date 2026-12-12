@@ -1,0 +1,190 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { GUIDES, guidePath } from '../../lib/guides';
+import { rulePath } from '../../lib/rules';
+import { ORGANIZATION_ID, WEBSITE_ID, organizationNode, websiteNode } from '../../lib/organization';
+import Icon from '../../components/Icon.astro';
+
+// Guide on tipping in the United States. Every customary amount restates the Emily Post Institute's chart,
+// wage and tip-ownership rules restate U.S. Department of Labor Fact Sheet 15, the tip / service charge
+// definition restates the IRS, and rideshare restates Uber's US page. All listed under Sources (read 2026-12-12).
+const guide = GUIDES.find((g) => g.slug === 'tipping-in-the-usa')!;
+
+const rule = {
+  dining: rulePath('global', 'dining-tipping-restaurant-percentage-by-country'),
+  services: rulePath('global', 'social-tipping-personal-care-services'),
+  hotel: rulePath('global', 'travel-tipping-hotel-housekeeping'),
+};
+
+const EMILY_POST = 'https://emilypost.com/advice/general-tipping-guide';
+const DOL = 'https://www.dol.gov/agencies/whd/fact-sheets/15-tipped-employees-flsa';
+const IRS = 'https://www.irs.gov/businesses/small-businesses-self-employed/tip-recordkeeping-and-reporting';
+const UBER = 'https://www.uber.com/us/en/ride/how-it-works/tips/';
+
+const faqs = [
+  {
+    q: 'How much do you tip at a restaurant in the USA?',
+    a: 'The Emily Post Institute gives 15 to 20% of the pre-tax bill for sit-down wait service and 10% of the pre-tax bill at a buffet with wait service.',
+  },
+  {
+    q: 'Do you have to tip on takeout?',
+    a: 'No. The Emily Post Institute says there is no obligation, and suggests 10% for extra service such as curb delivery, or for a large or complicated order.',
+  },
+  {
+    q: 'Do you have to tip an Uber driver?',
+    a: 'No. Uber says tipping is optional. You can add a tip in the app up to 30 days after the trip, or hand the driver cash.',
+  },
+  {
+    q: 'Is a service charge the same as a tip?',
+    a: 'No. The IRS says a payment is a tip only if the customer voluntarily decides to pay it and determines the amount. A mandatory service charge is not a tip.',
+  },
+  {
+    q: 'Do you tip in a tip jar at a coffee shop?',
+    a: 'You do not have to. The Emily Post Institute says to tip occasionally if the server or barista provides something extra or if you are a regular.',
+  },
+];
+
+const pageURL = new URL(Astro.url.pathname, Astro.site);
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Article',
+      '@id': `${pageURL}#article`,
+      headline: guide.title,
+      description: guide.description,
+      datePublished: guide.updatedAt,
+      dateModified: guide.updatedAt,
+      url: pageURL,
+      license: 'https://creativecommons.org/licenses/by-nc/4.0/',
+      mainEntityOfPage: { '@type': 'WebPage', '@id': pageURL.toString() },
+      isPartOf: { '@id': WEBSITE_ID },
+      publisher: { '@id': ORGANIZATION_ID },
+      author: { '@id': ORGANIZATION_ID },
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: faqs.map((f) => ({
+        '@type': 'Question',
+        name: f.q,
+        acceptedAnswer: { '@type': 'Answer', text: f.a },
+      })),
+    },
+    websiteNode(Astro.site!),
+    organizationNode(Astro.site!),
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: String(Astro.site) },
+        { '@type': 'ListItem', position: 2, name: 'Tipping etiquette in the USA', item: pageURL.toString() },
+      ],
+    },
+  ],
+};
+
+const link = 'underline decoration-stone-300 underline-offset-4 hover:text-stone-900 hover:decoration-stone-900';
+const h2 = 'mt-12 font-display text-3xl font-semibold leading-tight';
+---
+
+<Layout title={guide.seoTitle} description={guide.description} type="article">
+  <script is:inline type="application/ld+json" slot="head" set:html={JSON.stringify(jsonLd)} />
+
+  <nav aria-label="Breadcrumb" class="flex items-center gap-1.5 text-xs text-stone-500">
+    <a href="/" class="hover:text-stone-600">Home</a>
+    <Icon name="chevron-right" size={12} />
+    <span aria-current="page">Tipping etiquette in the USA</span>
+  </nav>
+
+  <h1 class="mt-4 font-display text-4xl font-semibold leading-tight min-[360px]:text-5xl">{guide.title}</h1>
+  <p class="mt-4 max-w-2xl text-lg leading-relaxed text-stone-600">
+    At a sit-down restaurant in the US, tip 15 to 20% of the pre-tax bill. Takeout carries no obligation, and a
+    rideshare tip is optional. These are the Emily Post Institute’s restaurant and takeout guidelines and Uber’s own
+    rule for its riders.
+  </p>
+  <p class="mt-3 text-sm text-stone-500">
+    Last updated <time datetime={guide.updatedAt}>December 12, 2026</time>
+  </p>
+
+  <div class="mt-4 max-w-2xl space-y-4 leading-relaxed text-stone-700">
+    <h2 class={h2}>Restaurants and bars</h2>
+    <p>These are the Emily Post Institute’s guidelines. They are customs, not legal rates.</p>
+    <ul class="list-disc space-y-2 pl-6">
+      <li><strong>Sit-down wait service:</strong> 15 to 20%, pre-tax.</li>
+      <li><strong>Buffet with wait service:</strong> 10%, pre-tax.</li>
+      <li><strong>Bartender:</strong> $1 to $2 per drink, or 15 to 20% of the tab.</li>
+      <li><strong>Host or maître d’:</strong> nothing is owed for showing you to your table; $10 to $20 for going above and beyond to find you one on a busy night, or on occasion if you are a regular.</li>
+      <li><strong>Tip jars:</strong> no obligation; tip occasionally if your server or barista provides something extra or you are a regular.</li>
+    </ul>
+
+    <h2 class={h2}>Takeout and delivery</h2>
+    <p>
+      For takeout there is no obligation to tip. The Institute suggests 10% for extra service, such as curb delivery, or
+      for a large or complicated order. For delivery it gives 10 to 15% of the bill, and $2 to $5 for pizza delivery,
+      depending on the size of the order and how hard the delivery is.
+    </p>
+
+    <h2 class={h2}>Rideshare and taxis</h2>
+    <p>
+      Uber says tipping is optional: riders are free to add a tip and drivers are free to accept it. You can tip in the
+      app when you rate the driver, or up to 30 days after the trip in the app, on riders.uber.com or from the emailed
+      receipt. Cash is also an option. Uber says it takes no fee from tips. Its page covers Uber only, so check the
+      rules of any other app you use.
+    </p>
+    <p>
+      For a taxi, the Emily Post Institute gives 15 to 20% of the fare, at least $1, plus $2 for the first bag the driver
+      carries and $1 for each additional bag. That is its taxi figure; its chart does not list rideshare.
+    </p>
+
+    <h2 class={h2}>Hotels and salons</h2>
+    <ul class="list-disc space-y-2 pl-6">
+      <li><strong>Bellhop:</strong> $2 for the first bag, $1 for each additional bag.</li>
+      <li><strong><a class={link} href={rule.hotel}>Housekeeping:</a></strong> $2 to $5 per day, left daily with a note.</li>
+      <li><strong><a class={link} href={rule.services}>Hair salon, manicure, facial, waxing, massage:</a></strong> 15 to 20%.</li>
+    </ul>
+
+    <h2 class={h2}>Why tips matter: the federal wage rule</h2>
+    <p>
+      Under the federal Fair Labor Standards Act, an employer may pay a tipped employee a direct wage of $2.13 an hour
+      and count up to $5.12 an hour of tips toward the $7.25 federal minimum wage, according to the U.S. Department of
+      Labor. State law can be more protective: some states require a higher direct wage or do not allow a tip credit at
+      all. Employers may not keep employees’ tips, although they may require eligible employees to share them in a tip
+      pool.
+    </p>
+
+    <h2 class={h2}>Check the bill for a service charge</h2>
+    <p>
+      A compulsory charge, such as 15% added to the bill, is not a tip under federal labor law, and the IRS treats
+      mandatory service charges the same way: a payment is a tip only if you choose to pay it and decide the amount. So
+      do not assume a service charge goes to your server the way a tip does. Ask the business if it matters to you.
+    </p>
+    <p>
+      For other countries, see <a class={link} href={rule.dining}>restaurant tipping by country</a>,
+      <a class={link} href={guidePath('tipping-in-mexico')}>tipping in Mexico</a>,
+      <a class={link} href={guidePath('tipping-in-japan')}>tipping in Japan</a> or
+      <a class={link} href={guidePath('tipping-in-europe')}>tipping in Europe</a>.
+    </p>
+
+    <h2 class={h2}>Questions</h2>
+    <div class="space-y-6">
+      {
+        faqs.map((f) => (
+          <div>
+            <h3 class="font-display text-xl font-semibold">{f.q}</h3>
+            <p class="mt-2">{f.a}</p>
+          </div>
+        ))
+      }
+    </div>
+
+    <h2 class={h2}>Sources</h2>
+    <ul class="list-disc space-y-1 pl-6 text-sm text-stone-600">
+      <li><a class={link} href={EMILY_POST} target="_blank" rel="noopener noreferrer">General Tipping Guide – Emily Post Institute</a></li>
+      <li><a class={link} href={DOL} target="_blank" rel="noopener noreferrer">Fact Sheet #15: Tipped Employees Under the Fair Labor Standards Act – U.S. Department of Labor</a></li>
+      <li><a class={link} href={IRS} target="_blank" rel="noopener noreferrer">Tip recordkeeping and reporting – Internal Revenue Service</a></li>
+      <li><a class={link} href={UBER} target="_blank" rel="noopener noreferrer">How to tip your driver – Uber</a></li>
+    </ul>
+    <p class="text-sm text-stone-500">
+      Read more: every <a class={link} href="/category/dining/">dining rule</a>.
+    </p>
+  </div>
+</Layout>
