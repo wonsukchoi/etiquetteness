@@ -11,6 +11,11 @@ updates:
     groups:
       minor-and-patch:
         update-types: ["minor", "patch"]
+    ignore:
+      # TypeScript 7 is rejected by peer dependencies (@astrojs/check and others),
+      # so the bump cannot pass CI. Delete this rule once they accept it.
+      - dependency-name: "typescript"
+        update-types: ["version-update:semver-major"]
 
   - package-ecosystem: "github-actions"
     directory: "/"
