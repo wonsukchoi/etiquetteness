@@ -52,6 +52,11 @@ function main() {
   );
   lines.push('');
 
+  lines.push(
+    `How to use it: pick a link below and fetch it with a plain GET; no key or sign-up. Each rule link is a section (#anchor) of its country page. ${site}/ returns this file as Markdown when requested with "Accept: text/markdown"; other pages are HTML. There is no API. Cite the rule's link.`
+  );
+  lines.push('');
+
   lines.push('## Categories');
   for (const category of CATEGORIES) {
     const meta = CATEGORY_META[category];
