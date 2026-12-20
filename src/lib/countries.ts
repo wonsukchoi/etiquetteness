@@ -8,6 +8,7 @@ export const COUNTRIES = [
   'france',
   'germany',
   'italy',
+  'spain',
   'united-kingdom',
   'mexico',
   'guam',
@@ -88,6 +89,13 @@ export const COUNTRY_META: Record<Country, { label: string; code: string; descri
     description:
       "Italian etiquette has firm, specific opinions — no cappuccino after a meal, no cheese on seafood pasta, and dressing with intention even for a quick errand (bella figura). These aren't old-fashioned rules; they're actively enforced by how Italians actually behave.",
     metaDescription: "Italian etiquette has firm opinions: no cappuccino after a meal, no cheese on seafood pasta, and dressing with intention even for a quick errand.",
+  },
+  spain: {
+    label: 'Spain',
+    code: 'ES',
+    description:
+      'Spanish etiquette entries on this site so far cover the table: tipping in Spain is optional, so round up in a bar or add a little at a higher-end restaurant when the service was good.',
+    metaDescription: "Spanish etiquette at the table: tipping is optional, so round up in a bar or add a little at a higher-end restaurant for good service.",
   },
   'united-kingdom': {
     label: 'United Kingdom',
