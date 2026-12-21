@@ -61,7 +61,7 @@ const jsonLd = {
   <p class="mt-6 text-sm text-stone-500" data-result-count aria-live="polite">{entries.length} rules</p>
 
   <h2 class="sr-only">All rules</h2>
-  <div class="entry-list mt-2 divide-y divide-stone-200" data-entry-list data-pagefind-ignore>
+  <div class="entry-list mt-2 divide-y divide-stone-200 data-[collapsed]:[&>*:nth-child(n+31)]:hidden" data-entry-list data-pagefind-ignore>
     {
       entries.map((entry) => (
         <EntryCard
@@ -74,6 +74,11 @@ const jsonLd = {
       ))
     }
   </div>
+
+  {/* Hidden until the script collapses the list, so without it every rule shows. */}
+  <button type="button" hidden data-show-all class="mt-6 w-full rounded-lg border border-stone-300 py-3 text-sm font-medium text-stone-700 hover:bg-stone-100">
+    Show all {entries.length} rules
+  </button>
 
   <p class="mt-8 hidden text-center text-stone-500" data-empty-state>
     No rules match both filters yet — try clearing one.
@@ -101,7 +106,9 @@ const jsonLd = {
       if (!filtersEl || !list) return;
 
       const rows = Array.from(list.querySelectorAll<HTMLElement>('[data-entry-row]'));
+      const showAll = document.querySelector<HTMLButtonElement>('[data-show-all]');
       let params = new URLSearchParams(location.search);
+      let expanded = false;
 
       function render() {
         const category = params.get('category') ?? '';
@@ -115,6 +122,11 @@ const jsonLd = {
           row.style.display = matches ? '' : 'none';
           if (matches) visible += 1;
         }
+
+        // Unfiltered, the list starts at 30 rules. A filtered list shows every match.
+        const collapsed = !expanded && !category && !country;
+        list!.toggleAttribute('data-collapsed', collapsed);
+        if (showAll) showAll.hidden = !collapsed;
 
         if (countEl) countEl.textContent = `${visible} rule${visible === 1 ? '' : 's'}`;
         if (emptyEl) emptyEl.classList.toggle('hidden', visible !== 0);
@@ -147,6 +159,13 @@ const jsonLd = {
           pill.href = qs ? `/?${qs}` : '/';
         }
       }
+
+      showAll?.addEventListener('click', () => {
+        expanded = true;
+        render();
+        // The button is gone now: move focus to the first rule it revealed.
+        rows[30]?.focus();
+      });
 
       filtersEl.addEventListener('click', (event) => {
         const pill = (event.target as HTMLElement).closest<HTMLAnchorElement>('a[data-filter-key]');
