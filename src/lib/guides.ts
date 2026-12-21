@@ -32,7 +32,7 @@ export const GUIDES: Guide[] = [
     linkText: 'Chopstick etiquette across countries',
     countries: ['japan', 'korea', 'vietnam', 'thailand'],
     categories: ['dining'],
-    updatedAt: '2026-11-20',
+    updatedAt: '2026-12-22',
   },
   {
     slug: 'onsen-etiquette-japan',
