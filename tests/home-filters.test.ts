@@ -16,3 +16,9 @@ test('home filters scroll the active pill into its row', () => {
 test('a rule row is named by its visible text (WCAG 2.5.3)', () => {
   assert.doesNotMatch(card, /aria-label=/);
 });
+
+test('the unfiltered home list starts at 30 rules and keeps every link in the HTML', () => {
+  assert.match(home, /entries\.map\(/);
+  assert.match(home, /data-\[collapsed\]:\[&>\*:nth-child\(n\+31\)\]:hidden/);
+  assert.match(home, /const collapsed = !expanded && !category && !country;/);
+});
