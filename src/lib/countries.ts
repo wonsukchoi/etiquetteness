@@ -8,8 +8,10 @@ export const COUNTRIES = [
   'france',
   'germany',
   'italy',
+  'spain',
   'united-kingdom',
   'mexico',
+  'canada',
   'guam',
   'philippines',
   'brazil',
@@ -89,6 +91,13 @@ export const COUNTRY_META: Record<Country, { label: string; code: string; descri
       "Italian etiquette has firm, specific opinions — no cappuccino after a meal, no cheese on seafood pasta, and dressing with intention even for a quick errand (bella figura). These aren't old-fashioned rules; they're actively enforced by how Italians actually behave.",
     metaDescription: "Italian etiquette has firm opinions: no cappuccino after a meal, no cheese on seafood pasta, and dressing with intention even for a quick errand.",
   },
+  spain: {
+    label: 'Spain',
+    code: 'ES',
+    description:
+      'Spanish etiquette entries on this site so far cover the table: tipping in Spain is optional, so round up in a bar or add a little at a higher-end restaurant when the service was good.',
+    metaDescription: "Spanish etiquette at the table: tipping is optional, so round up in a bar or add a little at a higher-end restaurant for good service.",
+  },
   'united-kingdom': {
     label: 'United Kingdom',
     code: 'GB',
@@ -102,6 +111,13 @@ export const COUNTRY_META: Record<Country, { label: string; code: string; descri
     description:
       'Mexican etiquette prioritizes relationship over efficiency: expect small talk before business, warmth in greetings that scales with familiarity, and real seasonal meaning behind gifts like marigolds, reserved specifically for Día de los Muertos.',
     metaDescription: "Mexican etiquette puts relationship over efficiency: small talk before business, greetings that warm with familiarity, and gifts with seasonal meaning.",
+  },
+  canada: {
+    label: 'Canada',
+    code: 'CA',
+    description:
+      'Canadian etiquette entries on this site so far cover the table: at a sit-down restaurant most people tip 15 to 20 percent of the bill before tax, and some restaurants add a gratuity for large groups.',
+    metaDescription: "Canadian etiquette at the table: most people tip 15 to 20% of the pre-tax bill at a sit-down restaurant, and large groups may see a gratuity added.",
   },
   guam: {
     label: 'Guam',
