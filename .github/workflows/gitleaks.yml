@@ -1,0 +1,59 @@
+# Fails when a commit pushed to this repo adds something that looks like a
+# secret (API key, token, private key). Only the pushed commits are scanned, not
+# old history. A false positive: add its Fingerprint (printed in the log) to
+# .gitleaksignore.
+name: Secret scan
+
+on:
+  push:
+
+permissions:
+  contents: read
+
+# One run per branch: a newer push cancels the older run, which is safe
+# because a branch run scans every commit not on the default branch (below),
+# not only the pushed ones. On the default branch each push keeps its own
+# group, so no push there goes unscanned.
+concurrency:
+  group: gitleaks-${{ github.ref_name == github.event.repository.default_branch && github.sha || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  gitleaks:
+    runs-on: ubuntu-latest  # public repo: GitHub's runners are free here
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+
+      - name: Install gitleaks
+        env:
+          # To bump: version and the linux_x64 tarball's sha256 from
+          # gitleaks_<version>_checksums.txt on https://github.com/gitleaks/gitleaks/releases.
+          GITLEAKS_VERSION: "8.30.1"
+          GITLEAKS_SHA256: "551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb"
+        run: |
+          tarball="$RUNNER_TEMP/gitleaks.tar.gz"
+          curl -sSfL -o "$tarball" "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          echo "${GITLEAKS_SHA256}  $tarball" | sha256sum -c -
+          tar -xzf "$tarball" -C "$RUNNER_TEMP" gitleaks
+
+      - name: Scan pushed commits
+        env:
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.sha }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          if [ "$GITHUB_REF_NAME" != "$DEFAULT_BRANCH" ]; then
+            # Any other branch: every commit not already on the default branch,
+            # so commits of a push whose run was cancelled still get scanned.
+            range="origin/$DEFAULT_BRANCH..$AFTER"
+          elif [ -z "$BEFORE" ] || [ "$BEFORE" = "0000000000000000000000000000000000000000" ] || ! git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
+            range="-1 $AFTER"
+          else
+            range="$BEFORE..$AFTER"
+          fi
+          echo "Scanning $range"
+          "$RUNNER_TEMP/gitleaks" git --redact --no-banner --log-opts="$range" .
